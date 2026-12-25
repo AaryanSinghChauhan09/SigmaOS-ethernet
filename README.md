@@ -1,29 +1,54 @@
 # SigmaOS-ethernet
 
-SigmaOS SigmaOS-ethernet component
+Ethernet II frame and ARP packet codecs for SigmaOS — byte-exact
+encode/decode of the two most common L2 wire formats.
 
-- **Category:** System Services
+- **Category:** Network
 - **Engine:** ethernet
-- **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **License:** GPL-3.0-or-later
+- **Provides:** `sigmaos-ethernet`
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## Features
+
+- `MacAddr` — EUI-48 parse/format (`aa:bb:…`, `aa-bb-…`, Cisco
+  `aabb.ccdd.eeff`), broadcast/multicast/local flags
+- `EthernetFrame` — dst/src MAC, ethertype, opaque payload, optional
+  single 802.1Q VLAN tag (PCP/DEI/VID), `encode_padded()` to the
+  60-byte minimum excluding FCS
+- `ArpPacket` — RFC 826 Ethernet/IPv4 ARP: request/reply builders,
+  28-byte canonical encode, decode with zero-padding tolerance
+  (Ethernet min-frame padding) and strict format rejection
+- CLI: `decode` (auto-detects ARP vs other ethertypes),
+  `encode-eth`, `arp-request`, `arp-reply`, `--json` throughout
+
+## Scope note
+
+Mechanism only — no sockets, pcap, or driver hooks. Neighbor-table
+inspection (`ip neigh`) lives in published `SigmaOS-arp`; this repo
+owns the wire codecs.
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --all -- --check
 ```
 
-## Contract
+## Usage
 
-This component declares its interface in `COMPONENT.toml`:
+```sh
+# Decode a captured frame (hex, whitespace ok)
+sigmaos_ethernet decode ffffffffffff5254001234560806...
 
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+# Build an ARP request and wrap it in an Ethernet frame
+ARP=$(sigmaos_ethernet arp-request --sha 52:54:00:12:34:56 \
+    --spa 192.168.1.10 --tpa 192.168.1.1)
+sigmaos_ethernet encode-eth --dst ff:ff:ff:ff:ff:ff \
+    --src 52:54:00:12:34:56 --type arp --payload $ARP --pad
+```
 
 ## License
 

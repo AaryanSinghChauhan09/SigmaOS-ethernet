@@ -1,10 +1,10 @@
 [component]
 name = "SigmaOS-ethernet"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS SigmaOS-ethernet component"
+description = "Ethernet II frame codec and ARP packet encode/decode for SigmaOS"
 upstream = []
 
 [contract]
@@ -12,6 +12,6 @@ provides = ["component"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "9 tests green; CLI e2e verified (arp-request→encode-eth→decode round-trip)"
+next_milestone = "IPv4/IPv6 header codecs, LLC/SNAP, pcap ingest backend"
