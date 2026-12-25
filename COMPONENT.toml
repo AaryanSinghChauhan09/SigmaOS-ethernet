@@ -8,7 +8,7 @@ description = "Ethernet II frame codec and ARP packet encode/decode for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-ethernet"]
 depends_on = []
 
 [maturity]
