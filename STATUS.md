@@ -23,3 +23,16 @@ Three codec modules behind one lib; wire format is big-endian per spec; no unsaf
 ## 4. Honest limits & scope split
 
 Codec only — no sockets/pcap/drivers. Single 802.1Q tag (no QinQ stack). ARP limited to Ethernet/IPv4 form; other htype/ptype combos are rejected with `UnsupportedFormat` rather than silently misdecoded. Neighbor-table inspection is `SigmaOS-arp` (published); this owns wire codecs.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** IPv4/IPv6 header codecs, LLC/SNAP, pcap ingest backend
+- **Test evidence:** 9 tests green; CLI e2e verified (arp-request→encode-eth→decode round-trip)
+- Declared next milestone: IPv4/IPv6 header codecs, LLC/SNAP, pcap ingest backend
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
