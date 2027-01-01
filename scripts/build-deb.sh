@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: SigmaOS component: SigmaOS-ethernet
- SigmaOS component: SigmaOS-ethernet
+ SigmaOS component: SigmaOS component: SigmaOS-ethernet
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
