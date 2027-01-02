@@ -1,6 +1,7 @@
 ## SigmaOS-ethernet
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-ethernet — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-ethernet — Regression Matrix
 - [SIGMAOS-ETHERNET_Wiki](SIGMAOS-ETHERNET_Wiki.md) — SigmaOS-SigmaOS-ethernet Component Wiki
 
