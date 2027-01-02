@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-ethernet — Ethernet II / ARP codec CLI.
 //!
 //!   decode HEX            decode an Ethernet frame (auto-detects ARP)
