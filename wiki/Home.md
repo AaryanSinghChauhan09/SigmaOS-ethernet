@@ -71,7 +71,7 @@ sigmaos_ethernet encode-eth --dst ff:ff:ff:ff:ff:ff \
 
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE).
+GPL-3.0-or-later — see [LICENSE](../LICENSE).
 
 ## See Also
 
